@@ -1,2 +1,29 @@
-# soc-home-lab
-Practical Windows SOC Home Lab focused on Windows Event Logs, Sysmon, PowerShell, Threat Hunting, Incident Response, and Security Investigations.
+# SOC Lab
+
+A personal SOC Analyst home lab built to develop practical Blue Team skills.
+
+## Skills
+
+- Windows Event Logs
+- Sysmon
+- PowerShell
+- Wireshark
+
+
+## Tools
+
+- Windows 11
+- Sysmon
+- PowerShell
+- Wireshark
+- VirtualBox
+
+## Labs Completed
+
+✔ Windows Event Log Analysis
+
+✔ Sysmon Event Investigation
+
+✔ PowerShell Log Collection
+
+✔ Incident Report Writing
