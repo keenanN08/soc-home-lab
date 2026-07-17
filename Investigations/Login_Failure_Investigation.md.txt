@@ -1,0 +1,29 @@
+Windows failed logins Investigation
+
+Objective: Using Event Viewer find failed logins.
+
+Environment:
+- Windows 11 VM
+- Virtual Box
+- Sysmon Installed
+
+Tools used:
+- CMD
+- Event Viewer
+- Sysmon
+
+Steps Taken
+- Locked pc
+- Entered incorrect password multiple time
+- Opened event viewer
+- Navigated to security logs
+- Reviewed failed login details
+
+Findings: observed multiple failed logins attempts again the local account.
+
+Event ID Observed:
+4626 - Failed login
+4624 - Successful login
+
+
+

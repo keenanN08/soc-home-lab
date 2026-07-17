@@ -1,0 +1,28 @@
+Observed Sysmon Event ID 5 showing PING.EXE process termination after command completion. 
+
+Objective: Investigate Sysmon Event ID 5.
+
+Environment:
+- Windows 11 VM
+- Virtual Box
+- Sysmon Installed
+
+
+Tools used:
+- Google Chrome
+- Event Viewer
+- Sysmon
+
+Steps Taken
+- Opened Google Chrome
+- Opened Event Viewer
+- Navigated to Sysmen Opertaional Logs
+- Located Event ID 5
+- Reviewed Process details
+
+Findings: observed chrome process creation generted by the user.
+
+
+
+
+

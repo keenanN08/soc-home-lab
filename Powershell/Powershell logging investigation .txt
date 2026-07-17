@@ -1,0 +1,28 @@
+Powershell logging investigation 
+
+Objective: Investigate powershell activty using Event Viewer.
+
+Environment:
+- Windows 11 VM
+- Virtual Box
+- Sysmon Installed
+
+
+Tools used:
+- Powershell
+- Event Viewer
+
+
+Steps Taken
+- Executed powershell commands
+- Enabled script block logging
+- Opened powershell operational logs
+- Filtered Event ID 4104
+- Reviewed Logged commands
+
+Findings: observed powershell commands execution recoredwithin wondows logs.
+
+
+
+
+

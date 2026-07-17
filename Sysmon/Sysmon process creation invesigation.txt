@@ -1,0 +1,27 @@
+Sysmon process creation invesigation
+
+Objective: Investigate Sysmon Event ID 1.
+
+Environment:
+- Windows 11 VM
+- Virtual Box
+- Sysmon Installed
+
+Tools used:
+- Google Chrome
+- Event Viewer
+- Sysmon
+
+Steps Taken
+- Opened Google Chrome
+- Opened Event Viewer
+- Navigated to Sysmen Opertaional Logs
+- Located Event ID 1
+- Reviewed Process details
+
+Findings: observed chrome process creation generted by the user.
+
+
+
+
+

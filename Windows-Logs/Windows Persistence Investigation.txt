@@ -1,0 +1,29 @@
+Observed Sysmon Event ID 5 showing PING.EXE process termination after command completion. 
+
+Objective: Investigate common windows persistence mechanism used by applications and malware.
+
+Environment:
+- Windows 11 VM
+- Virtual Box
+- Sysmon Installed
+
+
+Tools used:
+- Autorun
+- Registry Editor
+- Task sheduler
+- Task manager
+
+Steps Taken
+- Investigated Startup folder
+- Created scheduled task
+- Reviewed Task Scheduler entries
+- Investigated Run registry keys
+- Reviewed Autoruns entries
+
+Findings: Observed multiple Windows persistence mechanisms capable of automatically launching applications during startup or user logon.
+
+Persistence Locations Investigated
+- Startup Folder
+- Scheduled Tasks
+- Run Registry Keys
