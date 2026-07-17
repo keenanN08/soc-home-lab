@@ -1,0 +1,30 @@
+## Findings
+
+### Detection
+
+Threat:
+EICAR Test File
+
+Detection Source:
+Microsoft Defender Antivirus
+
+
+### File Information
+
+File:
+eicar.com
+
+Location:
+Downloads
+
+
+### Investigation Result
+
+Microsoft Defender successfully detected and contained the test file.
+
+No malicious activity was observed.
+
+The alert demonstrates endpoint detection and response capability.
+
+
+
