@@ -7,7 +7,7 @@ A personal SOC Analyst home lab built to develop practical Blue Team skills.
 - Windows Event Logs
 - Sysmon
 - PowerShell
-- Wireshark
+
 
 
 ## Tools
