@@ -1,0 +1,252 @@
+ Windows Scheduled Task Persistence Investigation
+
+## 1. Executive Summary
+
+This investigation examined suspicious Windows Scheduled Task activity that could indicate persistence on a Windows endpoint.
+
+Multiple Windows event sources were identified, including Scheduled Task creation, process creation, task registration, and task execution events. The activity was considered suspicious because the task name resembled a legitimate Windows security component, the task executed from an unusual path, and the task was configured to run with **SYSTEM-level privileges**.
+
+The activity was assessed as **Medium severity** pending further validation of the executable, command line, creator account, and associated processes.
+
+---
+
+## 2. Investigation Objective
+
+The objective of this investigation was to determine whether a Windows Scheduled Task represented potentially malicious persistence.
+
+The investigation focused on:
+
+* Identifying the creation of the Scheduled Task.
+* Confirming the process responsible for creating the task.
+* Confirming that the task was registered with Task Scheduler.
+* Determining whether the task executed.
+* Identifying suspicious characteristics associated with the task.
+* Assessing the potential security impact.
+
+---
+
+## 3. Windows Event IDs Investigated
+
+| Event ID | Description                    | Investigation Purpose                                                  |
+| -------- | ------------------------------ | ---------------------------------------------------------------------- |
+| **4698** | Scheduled Task Created         | Identifies creation of a new scheduled task.                           |
+| **4688** | Process Creation               | Identifies the process responsible for creating or executing activity. |
+| **106**  | Task Scheduler Task Registered | Confirms that the task was registered.                                 |
+| **200**  | Task Scheduler Action Started  | Indicates that a scheduled task action was executed.                   |
+
+The combination of these events provides a timeline showing the creation, registration, and execution of the scheduled task.
+
+---
+
+## 4. Investigation Findings
+
+### 4.1 Scheduled Task Creation
+
+**Event ID 4698** indicates that a new Scheduled Task was created.
+
+Scheduled Tasks are legitimate Windows functionality and are commonly used for:
+
+* System maintenance
+* Software updates
+* Antivirus operations
+* Backups
+* Administrative automation
+
+However, attackers can also abuse Scheduled Tasks to establish persistence because tasks can automatically execute programs at specific times or system events.
+
+---
+
+### 4.2 Process Creation
+
+**Event ID 4688** showed process creation associated with:
+
+`schTasks.exe`
+
+The `schtasks.exe` utility is a legitimate Windows command-line utility used to create, modify, query, and delete Scheduled Tasks.
+
+Its presence is therefore not inherently malicious.
+
+However, its use should be investigated when it appears alongside a newly created task, particularly when the task has suspicious characteristics.
+
+---
+
+### 4.3 Task Registration
+
+**Event ID 106** confirmed that the Scheduled Task was successfully registered with Windows Task Scheduler.
+
+This provides additional evidence that the task was not simply attempted but was successfully created within the Task Scheduler subsystem.
+
+---
+
+### 4.4 Task Execution
+
+**Event ID 200** indicated that the task action was executed.
+
+This is significant because it establishes that the suspicious Scheduled Task progressed beyond creation and registration to actually performing its configured action.
+
+---
+
+## 5. Indicators of Suspicious Activity
+
+Several characteristics increased the risk associated with the Scheduled Task.
+
+### Suspicious Task Name
+
+The task name appeared similar to a legitimate Windows security component.
+
+This may represent **masquerading**, where an attacker gives a malicious task a name that appears legitimate in order to reduce suspicion during manual investigation.
+
+### Unusual Execution Path
+
+The task executed from an unusual or non-standard file location.
+
+Legitimate Windows components are normally located in predictable Windows directories. An executable operating from an unexpected user, temporary, or otherwise unusual directory should therefore be investigated.
+
+### SYSTEM Privileges
+
+The task was configured to execute as:
+
+`SYSTEM`
+
+The SYSTEM account has extensive privileges on a Windows endpoint.
+
+A malicious executable launched through a SYSTEM-level Scheduled Task could therefore provide an attacker with significant control over the affected system.
+
+---
+
+## 6. MITRE ATT&CK Mapping
+
+The activity is consistent with:
+
+**T1053 – Scheduled Task/Job**
+
+More specifically, Windows Scheduled Tasks are associated with:
+
+**T1053.005 – Scheduled Task/Job: Scheduled Task**
+
+This technique covers the abuse of Windows Scheduled Tasks for execution and persistence.
+
+The suspicious naming of the task may also warrant investigation for masquerading-related behavior.
+
+---
+
+## 7. Severity Assessment
+
+### Severity: MEDIUM
+
+The activity was classified as **Medium severity** because there are multiple suspicious characteristics, but additional evidence is required before confirming malicious activity.
+
+The following factors increase the risk:
+
+* Scheduled Task creation was observed.
+* `schtasks.exe` was involved.
+* The task was successfully registered.
+* The task subsequently executed.
+* The task name resembled a legitimate Windows component.
+* The executable was located in an unusual path.
+* The task executed with SYSTEM privileges.
+
+The severity could be increased to **High** if investigation confirms that the task launches an unauthorized, unsigned, or known-malicious executable.
+
+---
+
+## 8. Recommended Investigation Steps
+
+The following actions should be performed to determine whether the activity is malicious.
+
+### 8.1 Examine the Task Action
+
+Determine the exact executable or command configured in the Scheduled Task.
+
+Important information includes:
+
+* Executable path
+* Command-line arguments
+* Trigger
+* Run-as account
+* Task creation time
+* Task author
+
+### 8.2 Investigate the Executable
+
+Validate the executable associated with the task.
+
+Check:
+
+* Digital signature
+* File hash
+* File creation time
+* File modification time
+* File location
+* File reputation
+* Parent process
+* Related processes
+
+### 8.3 Investigate the Creating Account
+
+Determine which user or process created the Scheduled Task.
+
+The account should be compared against expected administrative activity.
+
+Unexpected task creation by a standard user or compromised administrative account would increase the severity.
+
+### 8.4 Correlate Process Creation Events
+
+Use **Event ID 4688** to determine the command line used with `schtasks.exe`.
+
+This can help establish exactly what task was created and what parameters were supplied.
+
+### 8.5 Search for Additional Persistence
+
+If the task is confirmed as malicious, investigate the endpoint for additional persistence mechanisms, including:
+
+* Other Scheduled Tasks
+* Services
+* Startup items
+* Registry Run keys
+* WMI persistence
+* Suspicious PowerShell activity
+* Recently created executables
+
+---
+
+## 9. Analyst Conclusion
+
+The investigation identified a Windows Scheduled Task that demonstrated several characteristics requiring security investigation.
+
+Although Scheduled Tasks and `schtasks.exe` are legitimate Windows functionality, the combination of a task name resembling a legitimate security component, an unusual executable path, and SYSTEM-level execution creates a suspicious pattern.
+
+The available evidence is sufficient to classify the activity as **Medium severity**, but additional investigation is required to determine whether the task is legitimate administrative activity or malicious persistence.
+
+The primary focus should be identifying the executable launched by the task, determining who or what created it, validating its digital signature and hash, and correlating the activity with other endpoint events.
+
+**Final Assessment: MEDIUM – Suspicious Scheduled Task activity requiring further investigation.**
+
+---
+
+## 10. Key Evidence Summary
+
+| Evidence       | Finding                        | Significance                     |
+| -------------- | ------------------------------ | -------------------------------- |
+| **4698**       | Scheduled Task created         | Possible persistence mechanism   |
+| **4688**       | `schtasks.exe` process created | Supports task creation activity  |
+| **106**        | Task registered                | Confirms successful registration |
+| **200**        | Task action executed           | Confirms execution               |
+| Task Name      | Resembles security component   | Possible masquerading            |
+| Execution Path | Unusual location               | Potentially suspicious           |
+| Account        | SYSTEM                         | High privilege execution         |
+| Overall        | Multiple indicators            | **Medium severity**              |
+
+## 11. Final SOC Disposition
+
+**Status:** Suspicious – Requires Investigation
+
+**Severity:** Medium
+
+**Primary Technique:** MITRE ATT&CK **T1053.005 – Scheduled Task/Job: Scheduled Task**
+
+**Primary Concern:** Potential Windows persistence through a privileged Scheduled Task.
+
+**Recommended Action:** Validate the task executable, creator account, command line, file reputation, and surrounding endpoint activity before determining whether the task should be removed or the host contained.
+
+
