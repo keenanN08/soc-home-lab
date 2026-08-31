@@ -1,0 +1,14 @@
+Wireshark SOC Labs
+
+Added Wireshark network analysis labs to the SOC Home Lab repository.
+
+Included
+Basic packet capture and analysis
+TCP connection identification
+Suspicious outbound connection investigation
+Network traffic analysis
+Screenshots and investigation findings
+
+These labs demonstrate practical skills in packet analysis and identifying potentially suspicious network activity using Wireshark.
+
+Purpose: Build practical SOC Analyst / Blue Team investigation experience and document the work as part of my cybersecurity portfolio
